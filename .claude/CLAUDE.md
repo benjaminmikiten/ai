@@ -1,35 +1,28 @@
-# /ai — AI Dotfiles Repo
+# /ai: public skills repo
 
-This repo is a dotfiles repo for AI tooling config (Claude Code settings, skills, MCP configs, etc.). It syncs across machines via git.
+This repo is a public Claude plugin marketplace for generic, shareable skills.
 
 ## Structure
 
-- `CLAUDE.md` — global Claude behavior rules; symlinked to `~/.claude/CLAUDE.md` on each machine
-- `skills/` — custom slash commands; symlinked to `~/.claude/skills/`
-- `.claude/CLAUDE.md` — this file; explains the repo itself (not part of global config)
+- `skills/<name>/SKILL.md`: one folder per skill, shipped as the `skills` plugin
+- `.claude-plugin/`: marketplace and plugin manifests
+- `setup.sh`: optional; symlinks skills into `~/.claude/skills/` for offline use without the plugin
+- `.claude/CLAUDE.md`: this file; explains the repo itself
+
+## What does not belong here
+
+My global `CLAUDE.md` (the system prompt for every machine) lives in my private
+`dotfiles` repo at `claude/CLAUDE.md`, not here. Don't add personal instructions,
+machine names, private repo names or notes to this public repo.
 
 ## Adding to this repo
 
-When the user asks you to add or update global Claude config, skills, or settings:
-- Global behavior rules go in `CLAUDE.md` (root)
-- New skills go in `skills/`
-- Repo-level meta instructions (like this) go in `.claude/CLAUDE.md`
-
-## Machine setup
-
-On a new machine, symlink the managed files into place:
-
-```bash
-ln -sf ~/projects/ai/CLAUDE.md ~/.claude/CLAUDE.md
-# Mirror each skill:
-for f in ~/projects/ai/skills/*; do ln -sf "$f" ~/.claude/skills/; done
-```
-
-Alternatively, install `skills/` as a plugin (see below) instead of running `setup.sh` — `CLAUDE.md` still needs the manual symlink either way, since plugins have no mechanism to inject into the global `CLAUDE.md`.
+- New skills go in `skills/<name>/`.
+- Repo-level meta instructions (like this) go in `.claude/CLAUDE.md`.
 
 ## Plugin marketplace
 
-This repo doubles as a Claude Code plugin marketplace (`.claude-plugin/marketplace.json` + `.claude-plugin/plugin.json` at repo root). It publishes one plugin, `skills`, whose source is the repo root, so anything dropped under `skills/<name>/SKILL.md` is picked up automatically — no manifest edits needed.
+This repo publishes one plugin, `skills`, whose source is the repo root, so anything dropped under `skills/<name>/SKILL.md` is picked up automatically, with no manifest edits.
 
 To install on any machine:
 

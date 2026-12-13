@@ -69,12 +69,12 @@ The difference is the one between a dotfiles directory and a package registry:
 | Good for | Conventions across your local projects | How you work, wherever you are |
 | Cost | Nested repos (submodules or ignored clones) | A manifest file per plugin |
 
-This repo is both, on purpose:
+This repo started as both, then split:
 
-- **Marketplace layer:** `skills/` plus the manifests. Reaches every surface.
-- **Dotfiles layer:** the root `CLAUDE.md`, symlinked into `~/.claude/` by `setup.sh`. A plugin can't write to the global `CLAUDE.md`, so instructions that should apply in every Claude Code session on a machine still travel this way.
+- **Marketplace layer (here):** `skills/` plus the manifests. Reaches every surface.
+- **Dotfiles layer (moved out):** my global `CLAUDE.md`. A plugin can't write to the global `CLAUDE.md`, so instructions that should apply in every Claude Code session on a machine still travel as a symlinked file. But that file is about *me*: my machines, my notes, my private repos. It broke the "generic in public" rule below, so it now lives in my private dotfiles repo, which already installs on every machine I use.
 
-`setup.sh` can also symlink the skills, which is handy offline, but don't combine that with the installed plugin on the same machine: you'd get every skill twice.
+`setup.sh` can still symlink the skills, which is handy offline, but don't combine that with the installed plugin on the same machine: you'd get every skill twice.
 
 So I split by reach:
 
