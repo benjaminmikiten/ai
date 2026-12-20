@@ -1,8 +1,8 @@
 # ai
 
-My AI dotfiles: the Claude skills and config I use across machines and apps. It's public so people can see how I work with AI and take what's useful.
+The Claude skills I use across machines and apps. It's public so people can see how I work with AI and take what's useful.
 
-The repo does two jobs at once. It's a **plugin marketplace**, so the skills install into the Claude app (web, desktop, mobile) and Claude Code from one place. It's also a **dotfiles repo**, so my global `CLAUDE.md` follows me between machines. [docs/pattern.md](docs/pattern.md) explains why it's split that way.
+It's a **plugin marketplace**, so the skills install into the Claude app (web, desktop, mobile) and Claude Code from one place. My global `CLAUDE.md` is personal, so it lives in my private dotfiles instead. [docs/pattern.md](docs/pattern.md) explains why it's split that way.
 
 ## Skills
 
@@ -30,7 +30,7 @@ Each skill's README covers what it's for and what I've used it on.
 
 **Any agent that reads skills:** each skill is a plain folder with a `SKILL.md`. Copy the folder into your agent's skills directory.
 
-**My own machines:** `setup.sh` symlinks `CLAUDE.md` into `~/.claude/`, along with each skill. If the plugin is installed too, the skills show up twice (`/prior-art` and `/skills:prior-art`), so use one or the other for skills.
+**Offline, without the plugin:** `setup.sh` symlinks each skill into `~/.claude/skills/`. If the plugin is installed too, the skills show up twice (`/prior-art` and `/skills:prior-art`), so use one or the other.
 
 ## Layout
 
@@ -39,9 +39,8 @@ Each skill's README covers what it's for and what I've used it on.
 .claude-plugin/plugin.json        the plugin's manifest
 skills/<name>/SKILL.md            one folder per skill, picked up automatically
 skills/<name>/README.md           what it's for, and what I've used it on
-CLAUDE.md                         my global Claude instructions (dotfiles layer)
-setup.sh                          symlinks CLAUDE.md and skills into ~/.claude
-docs/pattern.md                   the marketplace + dotfiles pattern, explained
+setup.sh                          symlinks skills into ~/.claude/skills (offline alternative to the plugin)
+docs/pattern.md                   the marketplace pattern, and where a global CLAUDE.md goes instead
 ```
 
 ## Related

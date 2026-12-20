@@ -16,9 +16,8 @@ link() {
   echo "  linked $dst → $src"
 }
 
-echo "Setting up Claude config..."
-
-link "$REPO/CLAUDE.md" "$CLAUDE_DIR/CLAUDE.md"
+# The global CLAUDE.md is not managed here; it lives in my private dotfiles repo.
+echo "Linking skills into $CLAUDE_DIR/skills..."
 
 for skill in "$REPO/skills"/*; do
   [ -e "$skill" ] && link "$skill" "$CLAUDE_DIR/skills/$(basename "$skill")"
